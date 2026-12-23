@@ -3,17 +3,39 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Site de Teste do Cliente — Ouvidoria</title>
-  <style>
-    body { font-family: sans-serif; margin: 0; background: #f8fafc; }
-    header { background: #0f172a; color: #fff; padding: 20px 32px; font-weight: bold; }
-    main { max-width: 1100px; margin: 32px auto; padding: 0 16px; }
-  </style>
+  <title>Canal de Ouvidoria — TESTE</title>
 </head>
 <body>
-  <header>Meu Site de Exemplo (Cliente) — Página /ouvidoria</header>
-  <main>
-    <!-- COLE AQUI O CÓDIGO GERADO PELO BOTÃO "CÓDIGO EMBED" -->
-  </main>
+  <!-- Aqui fica o código embed copiado no sistema -->
+  <!-- Canal de Ouvidoria NU PAGAMENTOS S.A. (FX Ouvidoria — Página Exclusiva Tela Cheia 100%) -->
+  <style>
+    html, body { margin: 0 !important; padding: 0 !important; width: 100%; height: 100%; overflow: hidden; }
+  </style>
+  <iframe
+    id="fx-ouvidoria-iframe-nubank"
+    src="https://teste.fxouvidoria.app.br/c/nubank?embed=1&fullscreen=1"
+    title="Canal de Ouvidoria - NU PAGAMENTOS S.A."
+    style="position:fixed;inset:0;width:100vw;height:100dvh;border:0;margin:0;padding:0;display:block;z-index:9999;background:#f8fafc;"
+    allow="microphone; clipboard-write"
+    referrerpolicy="strict-origin-when-cross-origin"
+  ></iframe>
+  <script>
+  (function () {
+    var ALLOWED_ORIGIN = "https://teste.fxouvidoria.app.br";
+    var CHANNEL_SLUG = "nubank";
+    var iframe = document.getElementById("fx-ouvidoria-iframe-nubank");
+    if (!iframe) return;
+  
+    // Se a URL do site trouxer ?protocolo=..., abre direto na tela de consulta preenchida
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var proto = params.get("protocolo");
+      if (proto) {
+        iframe.src = ALLOWED_ORIGIN + "/c/" + encodeURIComponent(CHANNEL_SLUG) +
+          "/consultar?protocolo=" + encodeURIComponent(proto) + "&embed=1&fullscreen=1";
+      }
+    } catch (e) {}
+  })();
+  </script>
 </body>
 </html>
